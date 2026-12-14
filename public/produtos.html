@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produtos - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+
+  <main class="conteudo">
+    <h1>Produtos do cardápio</h1>
+    <div id="mensagem" class="mensagem"></div>
+
+    <section class="caixa espaco" id="areaCadastro" style="display:none">
+      <h2 id="tituloForm">Cadastrar produto</h2>
+      <form id="formProduto" novalidate>
+        <input type="hidden" id="idProduto">
+        <div class="linha">
+          <div class="campo" style="flex:2">
+            <label for="nome">Nome *</label>
+            <input id="nome" placeholder="Ex: X-Salada">
+          </div>
+          <div class="campo">
+            <label for="preco">Preço (R$) *</label>
+            <input id="preco" type="number" step="0.01" min="0" placeholder="0,00">
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoria *</label>
+            <select id="categoria"></select>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <input id="descricao" placeholder="Ingredientes ou detalhes">
+        </div>
+        <button type="submit" id="botaoSalvar">Salvar produto</button>
+        <button type="button" class="contorno" id="cancelarEdicao" style="display:none">Cancelar edição</button>
+      </form>
+    </section>
+
+    <section class="caixa">
+      <h2>Consultar produtos</h2>
+      <div class="linha espaco">
+        <input id="busca" placeholder="Pesquisar pelo nome" style="flex:2">
+        <select id="filtroCategoria"><option value="">Todas as categorias</option></select>
+        <select id="filtroSituacao">
+          <option value="">Ativos e inativos</option>
+          <option value="true">Somente ativos</option>
+        </select>
+      </div>
+      <table>
+        <thead><tr><th>Produto</th><th>Categoria</th><th>Preço</th><th>Situação</th><th id="colAcoes">Ações</th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/produtos.js"></script>
+</body>
+</html>
