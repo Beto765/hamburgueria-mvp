@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .quadro { display: flex; gap: 14px; margin-bottom: 24px; }
+    .coluna { flex: 1; background: #EEEEEE; border-radius: 4px; padding: 12px; min-height: 160px; }
+    .coluna h3 { font-size: 15px; display: flex; justify-content: space-between; margin-bottom: 10px; }
+    .card { background: #fff; border: 1px solid #E0E0E0; border-radius: 4px; padding: 10px; margin-bottom: 10px; font-size: 13.5px; }
+    .card .cab { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .card .itens { margin: 6px 0; }
+    .card button { width: 100%; margin-top: 6px; }
+    .atrasado { color: #C62828; font-weight: 500; }
+    .detalhe { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: none; align-items: center; justify-content: center; }
+    .detalhe .caixa { width: 460px; max-height: 85vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+
+  <main class="conteudo">
+    <div style="display:flex; justify-content:space-between; align-items:center">
+      <h1>Pedidos em andamento</h1>
+      <span style="font-size:13px; color:#757575">Atualiza sozinho a cada 15 segundos</span>
+    </div>
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="quadro">
+      <div class="coluna"><h3>Recebidos <span class="tag RECEBIDO" id="n-RECEBIDO">0</span></h3><div id="c-RECEBIDO"></div></div>
+      <div class="coluna"><h3>Em preparo <span class="tag EM_PREPARO" id="n-EM_PREPARO">0</span></h3><div id="c-EM_PREPARO"></div></div>
+      <div class="coluna"><h3>Prontos <span class="tag PRONTO" id="n-PRONTO">0</span></h3><div id="c-PRONTO"></div></div>
+      <div class="coluna"><h3>Saiu para entrega <span class="tag SAIU_ENTREGA" id="n-SAIU_ENTREGA">0</span></h3><div id="c-SAIU_ENTREGA"></div></div>
+    </div>
+
+    <section class="caixa">
+      <h2>Consultar pedidos</h2>
+      <div class="linha espaco">
+        <input id="busca" placeholder="Nº do pedido ou nome do cliente" style="flex:2">
+        <select id="filtroStatus">
+          <option value="">Todos os status</option>
+          <option value="RECEBIDO">Recebido</option>
+          <option value="EM_PREPARO">Em preparo</option>
+          <option value="PRONTO">Pronto</option>
+          <option value="SAIU_ENTREGA">Saiu para entrega</option>
+          <option value="ENTREGUE">Entregue</option>
+          <option value="CANCELADO">Cancelado</option>
+        </select>
+        <input id="filtroData" type="date">
+      </div>
+      <table>
+        <thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Itens</th><th>Entrega</th><th>Total</th><th>Status</th><th></th></tr></thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="detalhe" id="detalhe">
+    <div class="caixa" id="conteudoDetalhe"></div>
+  </div>
+
+  <script src="js/comum.js"></script>
+  <script src="js/pedidos.js"></script>
+</body>
+</html>
