@@ -30,6 +30,7 @@ app.get('/api/status', async (req, res) => {
 });
 
 // rotas da API
+app.use('/api/publico', require('./routes/publico'));
 app.use('/api', require('./routes/auth'));
 app.use('/api/usuarios', require('./routes/usuarios'));
 app.use('/api/produtos', require('./routes/produtos'));

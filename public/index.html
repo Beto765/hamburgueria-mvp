@@ -3,33 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Hamburgueria</title>
+  <title>Hamburgueria - Cardápio e pedidos</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cliente.css">
 </head>
 <body>
-  <div class="tela-login">
-    <div class="cartao-login">
-      <div class="cabecalho">
-        <strong>HAMBURGUERIA</strong>
-        <span>Sistema de pedidos</span>
-      </div>
-      <form id="formLogin" novalidate>
-        <div id="mensagem" class="mensagem"></div>
-        <div class="campo">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" placeholder="Digite seu e-mail">
-        </div>
-        <div class="campo">
-          <label for="senha">Senha</label>
-          <input type="password" id="senha" placeholder="Digite sua senha">
-        </div>
-        <button type="submit">Entrar</button>
-        <p class="dica">Usuários de teste (senha 123456):<br>
-          admin@hamburgueria.com · ana@hamburgueria.com · cozinha@hamburgueria.com</p>
+  <header class="topo">
+    <span class="logo">HAMBURGUERIA</span>
+    <nav class="nav-cliente">
+      <a href="#cardapio" class="ativo">Cardápio</a>
+      <a href="#acompanhar">Acompanhar pedido</a>
+    </nav>
+    <a href="login.html" class="link-equipe">Área da equipe</a>
+  </header>
+
+  <main class="conteudo cliente">
+    <section id="acompanhar" class="caixa espaco">
+      <h2>Acompanhar meu pedido</h2>
+      <p class="texto-ajuda">Digite o número do pedido e o telefone que você passou na hora de pedir.</p>
+      <div id="mensagem" class="mensagem"></div>
+      <form id="formAcompanhar" class="linha" novalidate>
+        <div class="campo"><label for="numero">Nº do pedido</label><input id="numero" type="number" min="1" placeholder="Ex: 1042"></div>
+        <div class="campo"><label for="telefone">Telefone</label><input id="telefone" placeholder="(37) 99999-0000"></div>
+        <div class="campo botao-campo"><button type="submit">Ver status</button></div>
       </form>
-    </div>
-  </div>
+      <div id="resultado"></div>
+    </section>
+
+    <section id="cardapio" class="caixa">
+      <h2>Cardápio</h2>
+      <div class="abas" id="abas"></div>
+      <div id="listaProdutos"></div>
+      <p class="texto-ajuda" style="margin-top:14px">Para pedir, fale com a gente no balcão ou pelo telefone. O atendente lança o pedido e você acompanha por aqui.</p>
+    </section>
+  </main>
+
   <script src="js/comum.js"></script>
-  <script src="js/login.js"></script>
+  <script src="js/inicio.js"></script>
 </body>
 </html>

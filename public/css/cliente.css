@@ -1,0 +1,32 @@
+/* Telas do cliente (tela inicial) */
+.cliente { max-width: 760px; }
+.nav-cliente { display: flex; gap: 22px; flex: 1; }
+.nav-cliente a { color: #FFCDD2; text-decoration: none; padding-bottom: 3px; }
+.nav-cliente a.ativo { color: #fff; font-weight: 500; border-bottom: 2px solid var(--amarelo); }
+.link-equipe { color: #fff; font-size: 14px; border: 1px solid #FFCDD2; border-radius: 4px; padding: 6px 12px; text-decoration: none; }
+.texto-ajuda { font-size: 13px; color: var(--cinza); margin-bottom: 12px; }
+.botao-campo { flex: 0 0 auto !important; min-width: 0 !important; display: flex; align-items: flex-end; }
+
+.abas { display: flex; border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
+.abas button { background: none; color: var(--cinza); border-radius: 0; padding: 12px 18px; border-bottom: 2px solid transparent; }
+.abas button:hover { background: #FAFAFA; }
+.abas button.ativa { color: var(--vermelho); border-bottom-color: var(--vermelho); }
+
+.produto { display: flex; gap: 14px; padding: 14px 4px; border-bottom: 1px solid var(--linha); align-items: center; }
+.produto .icone { width: 56px; height: 56px; border-radius: 4px; background: #FFF3E0; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--vermelho); flex: none; }
+.produto .info { flex: 1; }
+.produto .nome { font-weight: 500; font-size: 15px; }
+.produto .desc { font-size: 13px; color: var(--cinza); margin-top: 2px; }
+.produto .preco { font-size: 15px; white-space: nowrap; }
+
+.linha-tempo { margin-top: 18px; }
+.etapa { display: flex; gap: 14px; position: relative; padding-bottom: 18px; }
+.etapa:not(:last-child)::before { content: ''; position: absolute; left: 8px; top: 20px; bottom: 0; width: 2px; background: #E0E0E0; }
+.etapa.feita:not(:last-child)::before { background: var(--vermelho); }
+.etapa .bolinha { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #BDBDBD; background: #fff; flex: none; margin-top: 1px; }
+.etapa.feita .bolinha { background: var(--vermelho); border-color: var(--vermelho); }
+.etapa.atual .bolinha { box-shadow: 0 0 0 4px #FFCDD2; }
+.etapa .titulo { font-size: 14.5px; }
+.etapa.atual .titulo { font-weight: 500; }
+.etapa:not(.feita) .titulo { color: #9E9E9E; }
+.etapa .hora { font-size: 12px; color: var(--cinza); }

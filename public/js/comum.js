@@ -9,8 +9,10 @@ async function api(url, opcoes = {}) {
   });
   const dados = await resposta.json().catch(() => ({}));
 
-  if (resposta.status === 401 && !location.pathname.endsWith('index.html') && location.pathname !== '/') {
-    location.href = 'index.html'; // sessão acabou, volta pro login
+  // sessão acabou: volta pro login (menos nas telas públicas)
+  const telaPublica = ['/', '/index.html', '/login.html'].includes(location.pathname);
+  if (resposta.status === 401 && !telaPublica) {
+    location.href = 'login.html';
   }
   if (!resposta.ok) throw new Error(dados.erro || 'Algo deu errado.');
   return dados;
@@ -65,7 +67,7 @@ async function montarTopo(perfisPermitidos) {
   try {
     usuario = await api('/api/me');
   } catch {
-    location.href = 'index.html';
+    location.href = 'login.html';
     return null;
   }
 
@@ -88,7 +90,7 @@ async function montarTopo(perfisPermitidos) {
 
   document.getElementById('sair').onclick = async () => {
     await api('/api/logout', { method: 'POST' });
-    location.href = 'index.html';
+    location.href = 'login.html';
   };
   return usuario;
 }
