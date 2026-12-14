@@ -1,0 +1,34 @@
+// Servidor principal do sistema
+require('dotenv').config();
+const path = require('path');
+const express = require('express');
+const session = require('express-session');
+const db = require('./db');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(session({
+  secret: process.env.SESSION_SECRET || 'segredo-de-desenvolvimento',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, maxAge: 8 * 60 * 60 * 1000 } // 8 horas
+}));
+
+// arquivos do front-end (HTML, CSS e JS)
+app.use(express.static(path.join(__dirname, '..', 'public')));
+
+// rota para testar se o banco está conectado
+app.get('/api/status', async (req, res) => {
+  try {
+    await db.query('SELECT 1');
+    res.json({ ok: true, banco: 'conectado' });
+  } catch (erro) {
+    res.status(500).json({ ok: false, banco: 'erro ao conectar', detalhe: erro.message });
+  }
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor rodando em http://localhost:${PORT}`);
+});
