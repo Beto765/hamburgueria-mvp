@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relatório - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .numero { font-size: 26px; font-weight: 500; margin-top: 4px; }
+    .rotulo { font-size: 13px; color: #757575; }
+    .barra { height: 10px; background: #C62828; border-radius: 2px; }
+  </style>
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+
+  <main class="conteudo">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+      <h1 style="margin:0">Relatório de vendas</h1>
+      <div style="display:flex; gap:8px; align-items:center; font-size:14px">
+        De <input type="date" id="inicio" style="width:160px">
+        até <input type="date" id="fim" style="width:160px">
+        <button id="gerar">Gerar</button>
+      </div>
+    </div>
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="linha espaco">
+      <div class="caixa"><div class="rotulo">Pedidos</div><div class="numero" id="pedidos">0</div></div>
+      <div class="caixa"><div class="rotulo">Faturamento</div><div class="numero" id="faturamento">R$ 0,00</div></div>
+      <div class="caixa"><div class="rotulo">Ticket médio</div><div class="numero" id="ticket">R$ 0,00</div></div>
+      <div class="caixa"><div class="rotulo">Cancelados</div><div class="numero" id="cancelados">0</div></div>
+    </div>
+
+    <div class="linha">
+      <section class="caixa" style="flex:1.3">
+        <h2>Produtos mais vendidos</h2>
+        <table>
+          <thead><tr><th>Produto</th><th>Qtd.</th><th style="width:35%"></th><th>Total</th></tr></thead>
+          <tbody id="maisVendidos"></tbody>
+        </table>
+      </section>
+      <section class="caixa" style="flex:1">
+        <h2>Vendas por dia</h2>
+        <table>
+          <thead><tr><th>Dia</th><th>Pedidos</th><th>Total</th></tr></thead>
+          <tbody id="porDia"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/relatorio.js"></script>
+</body>
+</html>
