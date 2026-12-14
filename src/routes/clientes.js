@@ -43,4 +43,25 @@ router.post('/', podeUsar, async (req, res) => {
   res.status(201).json({ mensagem: 'Cliente cadastrado com sucesso.', id: resultado.insertId });
 });
 
+// Edição de cliente (ex: cliente mudou de endereço ou de telefone)
+router.put('/:id', podeUsar, async (req, res) => {
+  const erros = validarCliente(req.body);
+  if (erros.length) return res.status(400).json({ erro: erros.join(' ') });
+
+  const telefone = req.body.telefone.trim();
+  const [existe] = await db.query(
+    'SELECT nome FROM cliente WHERE telefone = ? AND id_cliente <> ?', [telefone, req.params.id]
+  );
+  if (existe.length) {
+    return res.status(409).json({ erro: `Esse telefone já está cadastrado para ${existe[0].nome}.` });
+  }
+
+  const [resultado] = await db.query(
+    'UPDATE cliente SET nome = ?, telefone = ?, endereco = ? WHERE id_cliente = ?',
+    [req.body.nome.trim(), telefone, (req.body.endereco || '').trim() || null, req.params.id]
+  );
+  if (!resultado.affectedRows) return res.status(404).json({ erro: 'Cliente não encontrado.' });
+  res.json({ mensagem: 'Cliente atualizado com sucesso.' });
+});
+
 module.exports = router;

@@ -14,9 +14,10 @@
 
     <div class="linha">
       <section class="caixa" style="flex: 1">
-        <h2>Cadastrar cliente</h2>
+        <h2 id="tituloForm">Cadastrar cliente</h2>
         <div id="mensagem" class="mensagem"></div>
         <form id="formCliente" novalidate>
+          <input type="hidden" id="idCliente">
           <div class="campo">
             <label for="nome">Nome *</label>
             <input id="nome" placeholder="Nome do cliente">
@@ -30,6 +31,7 @@
             <input id="endereco" placeholder="Rua, número - bairro (para delivery)">
           </div>
           <button type="submit">Salvar cliente</button>
+          <button type="button" class="contorno" id="cancelarEdicao" style="display:none">Cancelar edição</button>
         </form>
       </section>
 
@@ -39,7 +41,7 @@
           <input id="busca" placeholder="Pesquisar por nome ou telefone">
         </div>
         <table>
-          <thead><tr><th>Nome</th><th>Telefone</th><th>Endereço</th><th>Pedidos</th></tr></thead>
+          <thead><tr><th>Nome</th><th>Telefone</th><th>Endereço</th><th>Pedidos</th><th></th></tr></thead>
           <tbody id="lista"></tbody>
         </table>
       </section>

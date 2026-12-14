@@ -23,8 +23,42 @@ function corBotao(status) {
   return '';
 }
 
+// guarda os pedidos que já apareceram para avisar quando chegar um novo
+let pedidosConhecidos = null;
+
+function bipe() {
+  try {
+    const audio = new AudioContext();
+    const som = audio.createOscillator();
+    som.frequency.value = 880;
+    som.connect(audio.destination);
+    som.start();
+    som.stop(audio.currentTime + 0.25);
+  } catch { /* navegador bloqueou o som, tudo bem */ }
+}
+
+function avisarNovos(pedidos) {
+  const ids = pedidos.map(p => p.id_pedido);
+  if (pedidosConhecidos) {
+    const novos = ids.filter(id => !pedidosConhecidos.includes(id));
+    if (novos.length) {
+      const aviso = document.getElementById('aviso');
+      aviso.textContent = novos.length === 1
+        ? `Chegou o pedido nº ${novos[0]}!`
+        : `Chegaram ${novos.length} pedidos novos: nº ${novos.join(', ')}`;
+      aviso.style.display = 'block';
+      setTimeout(() => { aviso.style.display = 'none'; }, 8000);
+      bipe();
+    }
+  }
+  pedidosConhecidos = ids;
+  const recebidos = pedidos.filter(p => p.status === 'RECEBIDO').length;
+  document.title = (recebidos ? `(${recebidos}) ` : '') + 'Pedidos - Hamburgueria';
+}
+
 async function carregarQuadro() {
   const pedidos = await api('/api/pedidos?status=ABERTOS');
+  avisarNovos(pedidos);
 
   ABERTOS.forEach(status => {
     const daColuna = pedidos.filter(p => p.status === status);
