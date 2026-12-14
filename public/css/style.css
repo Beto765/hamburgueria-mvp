@@ -108,3 +108,21 @@ td { border-bottom: 1px solid #EEE; padding: 10px 12px; vertical-align: middle; 
 .cartao-login form { padding: 24px; }
 .cartao-login button { width: 100%; padding: 12px; }
 .dica { font-size: 12px; color: var(--cinza); margin-top: 14px; line-height: 1.5; }
+
+/* ---------- celular e tablet ---------- */
+@media (max-width: 760px) {
+  .topo { flex-wrap: wrap; height: auto; padding: 10px 14px; gap: 8px 16px; }
+  .topo .logo { font-size: 17px; margin-right: 0; }
+  .topo nav, .nav-cliente { order: 3; width: 100%; flex: none; overflow-x: auto; gap: 18px; padding-bottom: 6px; white-space: nowrap; }
+  .topo .usuario { margin-left: auto; font-size: 13px; }
+  .conteudo { padding: 16px 12px; }
+  h1 { font-size: 20px; }
+  .linha { flex-direction: column; gap: 0; }
+  .linha > * { min-width: 0; width: 100%; }
+  .caixa { padding: 14px; overflow-x: auto; }
+  table { font-size: 13px; }
+  th, td { padding: 8px; }
+  .quadro { flex-direction: column; }
+  .detalhe .caixa { width: 94vw; }
+  .botao-campo button { width: 100%; }
+}
