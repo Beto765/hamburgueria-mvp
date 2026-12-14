@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="tela-login">
+    <div class="cartao-login">
+      <div class="cabecalho">
+        <strong>HAMBURGUERIA</strong>
+        <span>Sistema de pedidos</span>
+      </div>
+      <form id="formLogin" novalidate>
+        <div id="mensagem" class="mensagem"></div>
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" placeholder="Digite seu e-mail">
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Digite sua senha">
+        </div>
+        <button type="submit">Entrar</button>
+        <p class="dica">Usuários de teste (senha 123456):<br>
+          admin@hamburgueria.com · ana@hamburgueria.com · cozinha@hamburgueria.com</p>
+      </form>
+    </div>
+  </div>
+  <script src="js/comum.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -29,6 +29,12 @@ app.get('/api/status', async (req, res) => {
   }
 });
 
+// rotas da API
+app.use('/api', require('./routes/auth'));
+
+// qualquer rota da API que não existe
+app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
+
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);
 });

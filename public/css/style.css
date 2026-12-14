@@ -1,0 +1,110 @@
+/* Estilo do sistema - segue o protótipo da Atividade 1 */
+:root {
+  --vermelho: #C62828;
+  --vermelho-escuro: #A51F1F;
+  --amarelo: #F9A825;
+  --verde: #2E7D32;
+  --cinza: #757575;
+  --linha: #E0E0E0;
+  --fundo: #F5F5F5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  background: var(--fundo);
+  color: #222;
+  font-size: 15px;
+}
+
+/* ---------- topo e menu ---------- */
+.topo {
+  background: var(--vermelho);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  height: 56px;
+}
+.topo .logo { font-weight: 800; font-size: 19px; letter-spacing: .5px; margin-right: 16px; }
+.topo nav { display: flex; gap: 22px; flex: 1; }
+.topo nav a { color: #FFCDD2; text-decoration: none; padding-bottom: 3px; }
+.topo nav a:hover { color: #fff; }
+.topo nav a.ativo { color: #fff; font-weight: 500; border-bottom: 2px solid var(--amarelo); }
+.topo .usuario { font-size: 14px; }
+.topo .usuario button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; font-size: 14px; margin-left: 6px; }
+
+.conteudo { padding: 24px 28px; max-width: 1200px; margin: 0 auto; }
+h1 { font-size: 22px; font-weight: 500; margin-bottom: 16px; }
+h2 { font-size: 17px; font-weight: 500; margin-bottom: 12px; }
+
+.caixa { background: #fff; border: 1px solid var(--linha); border-radius: 4px; padding: 18px; }
+.linha { display: flex; gap: 16px; flex-wrap: wrap; }
+.linha > * { flex: 1; min-width: 180px; }
+.espaco { margin-bottom: 16px; }
+
+/* ---------- formulários ---------- */
+label { display: block; font-size: 13px; color: #555; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #BDBDBD;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid #FFCDD2; border-color: var(--vermelho); }
+.campo { margin-bottom: 14px; }
+.campo.erro input, .campo.erro select { border-color: var(--vermelho); }
+
+button, .botao {
+  background: var(--vermelho);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+button:hover { background: var(--vermelho-escuro); }
+button.contorno { background: #fff; color: var(--vermelho); border: 1px solid var(--vermelho); }
+button.verde { background: var(--verde); }
+button.cinza { background: #424242; }
+button.pequeno { padding: 6px 10px; font-size: 12px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+
+/* ---------- mensagens de retorno ---------- */
+.mensagem { padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 14px; display: none; }
+.mensagem.sucesso { display: block; background: #E8F5E9; color: #1B5E20; border: 1px solid #A5D6A7; }
+.mensagem.erro { display: block; background: #FFEBEE; color: #B71C1C; border: 1px solid #EF9A9A; }
+
+/* ---------- tabelas ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; background: #fff; }
+th { text-align: left; font-weight: 500; color: #555; background: #FAFAFA; border-bottom: 1px solid var(--linha); padding: 10px 12px; }
+td { border-bottom: 1px solid #EEE; padding: 10px 12px; vertical-align: middle; }
+.vazio { text-align: center; color: var(--cinza); padding: 24px; }
+
+.tag { font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 3px; display: inline-block; }
+.tag.RECEBIDO { background: #E0E0E0; }
+.tag.EM_PREPARO { background: #FFF3CD; color: #8A6D00; }
+.tag.PRONTO { background: #C8E6C9; color: #1B5E20; }
+.tag.SAIU_ENTREGA { background: #BBDEFB; color: #0D47A1; }
+.tag.ENTREGUE { background: #E8F5E9; color: #2E7D32; }
+.tag.CANCELADO { background: #FFEBEE; color: #B71C1C; }
+.tag.inativo { background: #EEE; color: #888; }
+
+/* ---------- tela de login ---------- */
+.tela-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.cartao-login { width: 360px; background: #fff; border: 1px solid var(--linha); border-radius: 4px; overflow: hidden; }
+.cartao-login .cabecalho { background: var(--vermelho); color: #fff; text-align: center; padding: 30px 0; }
+.cartao-login .cabecalho strong { font-size: 26px; font-weight: 800; display: block; }
+.cartao-login .cabecalho span { font-size: 13px; color: #FFCDD2; }
+.cartao-login form { padding: 24px; }
+.cartao-login button { width: 100%; padding: 12px; }
+.dica { font-size: 12px; color: var(--cinza); margin-top: 14px; line-height: 1.5; }
