@@ -31,9 +31,16 @@ app.get('/api/status', async (req, res) => {
 
 // rotas da API
 app.use('/api', require('./routes/auth'));
+app.use('/api/usuarios', require('./routes/usuarios'));
 
 // qualquer rota da API que não existe
 app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
+
+// erro que não foi tratado nas rotas
+app.use((erro, req, res, next) => {
+  console.error(erro);
+  res.status(500).json({ erro: 'Erro interno no servidor. Tente de novo.' });
+});
 
 app.listen(PORT, () => {
   console.log(`Servidor rodando em http://localhost:${PORT}`);

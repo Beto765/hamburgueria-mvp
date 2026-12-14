@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usuários - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+
+  <main class="conteudo">
+    <h1>Usuários do sistema</h1>
+
+    <div class="linha">
+      <section class="caixa" style="flex: 1">
+        <h2>Cadastrar usuário</h2>
+        <div id="mensagem" class="mensagem"></div>
+        <form id="formUsuario" novalidate>
+          <div class="campo">
+            <label for="nome">Nome *</label>
+            <input id="nome" placeholder="Nome completo">
+          </div>
+          <div class="campo">
+            <label for="email">E-mail *</label>
+            <input id="email" type="email" placeholder="exemplo@email.com">
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" placeholder="(37) 99999-0000">
+          </div>
+          <div class="campo">
+            <label for="perfil">Perfil *</label>
+            <select id="perfil">
+              <option value="">Selecione</option>
+              <option value="ATENDENTE">Atendente</option>
+              <option value="COZINHA">Cozinha</option>
+              <option value="ADMIN">Administrador</option>
+            </select>
+          </div>
+          <div class="linha">
+            <div class="campo">
+              <label for="senha">Senha *</label>
+              <input id="senha" type="password" placeholder="Mínimo 6 caracteres">
+            </div>
+            <div class="campo">
+              <label for="confirmacao">Confirmar senha *</label>
+              <input id="confirmacao" type="password">
+            </div>
+          </div>
+          <button type="submit">Salvar usuário</button>
+        </form>
+      </section>
+
+      <section class="caixa" style="flex: 1.6">
+        <h2>Usuários cadastrados</h2>
+        <div class="campo">
+          <input id="busca" placeholder="Pesquisar por nome ou e-mail">
+        </div>
+        <table>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Cadastro</th></tr></thead>
+          <tbody id="lista"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/usuarios.js"></script>
+</body>
+</html>
