@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novo pedido - Hamburgueria</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo" id="topo"></header>
+
+  <main class="conteudo">
+    <h1>Novo pedido</h1>
+    <div id="mensagem" class="mensagem"></div>
+
+    <div class="linha">
+      <section class="caixa" style="flex: 1.6">
+        <div class="linha">
+          <div class="campo" style="flex:2">
+            <label for="cliente">Cliente *</label>
+            <select id="cliente"></select>
+          </div>
+          <div class="campo">
+            <label>Tipo de entrega *</label>
+            <div style="display:flex; gap:16px; padding-top:10px">
+              <label style="font-size:14px; color:#222"><input type="radio" name="entrega" value="DELIVERY" checked style="width:auto"> Delivery</label>
+              <label style="font-size:14px; color:#222"><input type="radio" name="entrega" value="RETIRADA" style="width:auto"> Retirada</label>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:13px; margin-bottom:12px">Cliente novo? <a href="clientes.html">Cadastrar cliente</a></p>
+
+        <table>
+          <thead><tr><th>Produto</th><th>Preço</th><th style="width:150px">Quantidade</th></tr></thead>
+          <tbody id="produtos"></tbody>
+        </table>
+
+        <div class="campo" style="margin-top:14px">
+          <label for="observacao">Observação</label>
+          <input id="observacao" placeholder="Ex: sem cebola">
+        </div>
+      </section>
+
+      <section class="caixa" style="flex: 1; align-self: flex-start">
+        <h2>Resumo</h2>
+        <div id="resumo" style="font-size:14px; line-height:1.9; min-height:60px; color:#757575">Nenhum produto escolhido.</div>
+        <div style="display:flex; justify-content:space-between; font-size:14px; color:#757575; margin-top:8px">
+          <span>Taxa de entrega</span><span id="taxa">R$ 5,00</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; border-top:1px solid #E0E0E0; margin-top:10px; padding-top:12px; font-size:18px">
+          <b>Total</b><b id="total">R$ 0,00</b>
+        </div>
+        <button id="salvar" style="width:100%; margin-top:16px">Salvar pedido</button>
+        <button id="limpar" class="contorno" style="width:100%; margin-top:8px">Limpar</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/novo-pedido.js"></script>
+</body>
+</html>

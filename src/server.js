@@ -34,6 +34,7 @@ app.use('/api', require('./routes/auth'));
 app.use('/api/usuarios', require('./routes/usuarios'));
 app.use('/api/produtos', require('./routes/produtos'));
 app.use('/api/clientes', require('./routes/clientes'));
+app.use('/api/pedidos', require('./routes/pedidos'));
 
 // qualquer rota da API que não existe
 app.use('/api', (req, res) => res.status(404).json({ erro: 'Rota não encontrada.' }));
