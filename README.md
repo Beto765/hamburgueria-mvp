@@ -1,11 +1,13 @@
-# Hamburgueria WebApp - MVP
+# Hamburgueria WebApp
 
-Sistema web para controlar os pedidos de uma hamburgueria pequena: cadastro de produtos, clientes e usuários, registro de pedidos e fila da cozinha com o status de cada pedido.
+Sistema web para controlar os pedidos de uma hamburgueria pequena: cadastro de produtos, clientes e usuários, registro de pedidos, fila da cozinha com o status de cada pedido e acompanhamento do pedido pelo cliente.
 
-Projeto da disciplina **Projetos e Práticas de Extensão II** (Atividade Prática 3 - MVP).
+Projeto da disciplina **Projetos e Práticas de Extensão II**. Começou como MVP na Atividade Prática 3 e virou a versão final na Atividade Final.
 Aluno: Humberto Augusto Felipe Silva
 
-![Painel de pedidos](docs/prints/pedidos.png)
+| Tela inicial do cliente | Painel da cozinha |
+| --- | --- |
+| ![Tela inicial](docs/prints/inicio.png) | ![Painel de pedidos](docs/prints/pedidos.png) |
 
 ## Problema que o sistema resolve
 
@@ -13,18 +15,27 @@ Muita hamburgueria pequena ainda anota pedido no papel ou recebe tudo pelo Whats
 
 **Público-alvo:** hamburguerias e lanchonetes pequenas (dono, atendentes e cozinha).
 
-## O que o MVP faz
+## O que o sistema faz
+
+**Área do cliente (sem login)**
+
+- Tela inicial com o cardápio separado por categoria
+- Acompanhar o pedido pelo número e telefone, com a linha do tempo das etapas (atualiza sozinho)
+
+**Área da equipe (com login)**
 
 - Login com e-mail e senha, com 3 perfis: administrador, atendente e cozinha
 - Cadastro e consulta de usuários (só o administrador)
 - Cadastro, edição, ativação/desativação e consulta de produtos com filtro por nome, categoria e situação
-- Cadastro e consulta de clientes por nome ou telefone
+- Cadastro, edição e consulta de clientes por nome ou telefone
 - Registro de pedidos com cálculo automático do total (itens + taxa de entrega)
-- Painel de pedidos em andamento (fila da cozinha) com atualização automática a cada 15 segundos
+- Painel de pedidos em andamento (fila da cozinha) com atualização automática a cada 15 segundos e aviso com som quando chega pedido novo
 - Mudança de status na ordem certa e histórico de quem mudou e quando
 - Consulta de pedidos por número, cliente, status e data
 - Cancelamento de pedido
 - Relatório de vendas por período (faturamento, ticket médio e produtos mais vendidos)
+- Layout responsivo (funciona no celular)
+- 16 testes automatizados das regras de negócio
 
 ## Regras de negócio
 
@@ -40,6 +51,7 @@ Muita hamburgueria pequena ainda anota pedido no papel ou recebe tudo pelo Whats
 | RN08 | Só dá para cancelar pedido que a cozinha ainda não começou a preparar | `src/routes/pedidos.js` |
 | RN09 | Preço do produto e quantidade do item têm que ser maiores que zero | `src/validacoes.js` e `database/hamburgueria.sql` |
 | RN10 | Não permitir cliente com telefone repetido | `src/routes/clientes.js` |
+| RN11 | O cliente só vê o pedido se informar o número e o telefone certos | `src/routes/publico.js` |
 
 ## Tecnologias utilizadas
 
@@ -65,7 +77,8 @@ hamburgueria-mvp/
 ├── public/                   # front-end
 │   ├── css/style.css
 │   ├── js/                   # um arquivo JS para cada tela + comum.js
-│   ├── index.html            # login
+│   ├── index.html            # tela inicial do cliente (cardápio e acompanhar pedido)
+│   ├── login.html            # login da equipe
 │   ├── pedidos.html          # painel e consulta de pedidos
 │   ├── novo-pedido.html
 │   ├── clientes.html
@@ -77,7 +90,8 @@ hamburgueria-mvp/
 │   ├── db.js                 # conexão com o MySQL
 │   ├── validacoes.js         # validações dos cadastros
 │   ├── middleware/auth.js    # controle de login e perfil
-│   └── routes/               # rotas da API (auth, usuarios, produtos, clientes, pedidos, relatorio)
+│   └── routes/               # rotas da API (publico, auth, usuarios, produtos, clientes, pedidos, relatorio)
+├── tests/api.test.js         # testes automatizados
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -134,7 +148,17 @@ No Windows dá para só copiar o arquivo e renomear para `.env`.
 npm start
 ```
 
-6. Abrir no navegador: **http://localhost:3000**
+6. Abrir no navegador: **http://localhost:3000** (tela do cliente). A equipe entra pelo botão "Área da equipe" ou em **http://localhost:3000/login.html**.
+
+### Rodando os testes
+
+Com o sistema rodando, abra outro terminal na pasta do projeto e rode:
+
+```bash
+npm test
+```
+
+Os testes conferem as regras de negócio pela API e criam alguns dados com o nome "Teste". Para limpar, é só rodar o script do banco de novo.
 
 ### Configuração do banco
 
@@ -154,6 +178,6 @@ Todos com a senha **123456**:
 
 ## Próximos passos
 
-- Tela para o cliente fazer o pedido pelo celular e acompanhar o status
+- Cliente fazer o pedido sozinho pelo celular (hoje ele vê o cardápio e acompanha o pedido)
 - Upload de foto dos produtos
 - Publicar o sistema em um servidor para usar fora do computador local
