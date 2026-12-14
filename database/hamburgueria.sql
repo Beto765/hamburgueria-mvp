@@ -2,6 +2,9 @@
 -- Mesmo modelo da Atividade Prática 2
 -- ATENÇÃO: este script apaga o banco hamburgueria se ele já existir
 
+-- garante que os acentos sejam gravados certo
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS hamburgueria;
 
 CREATE DATABASE hamburgueria
