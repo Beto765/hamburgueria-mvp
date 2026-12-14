@@ -126,3 +126,14 @@ td { border-bottom: 1px solid #EEE; padding: 10px 12px; vertical-align: middle; 
   .detalhe .caixa { width: 94vw; }
   .botao-campo button { width: 100%; }
 }
+
+/* ---------- melhorias de visual (sugestão do teste com usuário) ---------- */
+.caixa { border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+button, .botao { border-radius: 6px; transition: background .15s, transform .05s; }
+button:active { transform: translateY(1px); }
+input, select, textarea { border-radius: 6px; }
+.topo { box-shadow: 0 2px 4px rgba(0,0,0,.15); position: sticky; top: 0; z-index: 5; }
+tbody tr:hover td { background: #FFF8F6; }
+.tag { border-radius: 12px; padding: 3px 10px; }
+.cartao-login { border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+.cartao-login .cabecalho { background: linear-gradient(135deg, #C62828, #A51F1F); }

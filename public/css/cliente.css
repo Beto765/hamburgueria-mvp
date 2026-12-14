@@ -30,3 +30,12 @@
 .etapa.atual .titulo { font-weight: 500; }
 .etapa:not(.feita) .titulo { color: #9E9E9E; }
 .etapa .hora { font-size: 12px; color: var(--cinza); }
+
+/* faixa de boas-vindas da tela inicial */
+.boas-vindas { background: linear-gradient(135deg, #C62828, #8E1B1B); color: #fff; border-radius: 10px; padding: 28px 24px; margin-bottom: 16px; }
+.boas-vindas h1 { color: #fff; font-size: 26px; margin-bottom: 6px; }
+.boas-vindas p { color: #FFE0B2; font-size: 15px; }
+.boas-vindas .horario { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.15); border-radius: 14px; padding: 5px 12px; font-size: 13px; color: #fff; }
+.produto .icone { background: linear-gradient(135deg, #FFE0B2, #FFCC80); color: #8E1B1B; font-size: 22px; border-radius: 10px; }
+.produto:hover { background: #FFFAF5; }
+.produto .preco { font-weight: 500; color: var(--vermelho); }
