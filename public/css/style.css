@@ -34,7 +34,7 @@ body {
 .topo nav a:hover { color: #fff; }
 .topo nav a.ativo { color: #fff; font-weight: 500; border-bottom: 2px solid var(--amarelo); }
 .topo .usuario { font-size: 14px; }
-.topo .usuario button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; font-size: 14px; margin-left: 6px; }
+.topo .usuario button { background: none; border: none; color: #fff; text-decoration: underline; cursor: pointer; font-size: 14px; margin-left: 6px; padding: 0; text-transform: none; font-weight: 400; }
 
 .conteudo { padding: 24px 28px; max-width: 1200px; margin: 0 auto; }
 h1 { font-size: 22px; font-weight: 500; margin-bottom: 16px; }
